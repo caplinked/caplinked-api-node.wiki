@@ -26,9 +26,9 @@ var fs = require('fs');
 
 // Create a new client. We'll name it `caplinked`.
 var caplinked = new CaplinkedSDK({
-  apiUserToken: 'f5e6f125dd2b21a6181c2584e58aab28b823c3fd',  // required or exception thrown
-  apiKey: 'ee186502bc388e4de5cd418fff67835db1318309',
-  apiSecretKey: '2d5cadc95049dd74cd6c00626e44197578a930a85abb223bb38b91cdf1e3e2d0',
+  apiUserToken: 'PLACEHOLDER',  // required or exception thrown
+  apiKey: 'PLACEHOLDER',
+  apiSecretKey: 'PLACEHOLDER',
   apiHost: 'https://sandbox.caplinked.com'
 });
 
