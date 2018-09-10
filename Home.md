@@ -117,6 +117,8 @@ var createFolder = function() {
  * Now that we have our folder, let's upload a file.
  * It takes the workspace id, folder id, file name, and file
  * In this example, a txt file is placed in the /var/www folder and its absolute path is used
+ * Use `fs.createReadStream` instead of `fileSync` or `fileRead`. Large files can sometimes lead to corruptions
+ * that create errors. This is wrapped in the `readFile` function declared after the promise chain.
  * ---------
  */
 var uploadFile = function(file_name, path) {
@@ -182,19 +184,7 @@ var createZipFile = function(ws_id, download_settings) {
   });
 }
 
-// Skipped for now
-/* var downloadZipFile = function(ws_id, download_id) {
-  return new Promise((resolve, reject) => {
-    caplinked.downloads.downloadZip(ws_id, download_id)
-    .then(response => {
-      resolve(response);
-    })
-    .catch(err => {
-      reject(err);
-    });
-  });
-} */
-
+// Now, we chain the promises together to execute each action in the order it needs to be. 
 createTeam
   .then(team_response => {
     console.log("=========================================");
@@ -215,7 +205,7 @@ createTeam
   })
   .then(file_upload_response => {
     file_id_1 = file_upload_response.id;
-    file_name_2 = file_upload_response.file_name;
+    file_name_1 = file_upload_response.file_name;
     console.log("\n=========================================");
     console.log('File Upload Response: ', file_upload_response);
     return uploadFile("Thing.pdf", "/var/www/Thing.pdf");
@@ -278,7 +268,7 @@ By running `node index.js` from the base dir of the index file, you will see the
 
 ## NO LOGGING
 
-For a cleaner look, try this:
+For a cleaner look, try this. You still must declare the named functions that get executed. I have omitted them in this section to save space and prevent redundancy.
 
 ```js
 
