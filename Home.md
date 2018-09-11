@@ -118,7 +118,7 @@ var createFolder = function() {
  * It takes the workspace id, folder id, file name, and file
  * In this example, a txt file is placed in the /var/www folder and its absolute path is used
  * Use `fs.createReadStream` instead of `fileSync` or `fileRead`. Large files can sometimes lead to corruptions
- * that create errors. This is wrapped in the `readFile` function declared after the promise chain.
+ * that create errors.
  * ---------
  */
 var uploadFile = function(file_name, path) {
@@ -245,28 +245,12 @@ createTeam
   });
 
 
-/* -------------
- * Read a stream from a file. Once the readStream ends, actually perform the read and return what was read
- * -------------
- */
-function readFile(path) {
-  var data = '';
-  readStream = fs.readFileSync(path);
-  readStream
-    .on('data', chunk => {
-      data += chunk;
-    })
-    .on('end', () => {
-      rs = readStream.read();
-      return rs;
-    })
-}
 ```
 
 ## Running
 By running `node index.js` from the base dir of the index file, you will see the output of the actions logged to the console.
 
-## NO LOGGING
+## No Console Logging
 
 For a cleaner look, try this. You still must declare the named functions that get executed. I have omitted them in this section to save space and prevent redundancy.
 
@@ -320,7 +304,8 @@ createTeam
   .then(file_upload_response_2 => {
     file_id_2 = file_upload_response_2.id;
     file_name_2 = file_upload_response_2.file_name;
-    return getFileInfo();
+    return getFileInfo
+();
   })
   .then(file_info_response => singleFileDownload(workspace_id, file_id_1))
   .then(single_download_response => {
