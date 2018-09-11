@@ -15,7 +15,7 @@ touch index.js
 vim index.js
 ```
 
-## The Example
+## A Working Example
 In the `index.js` file
 
 ```js
@@ -298,7 +298,7 @@ createTeam
   })
   .then(file_upload_response => {
     file_id_1 = file_upload_response.id;
-    file_name_2 = file_upload_response.file_name;
+    file_name_1 = file_upload_response.file_name;
     return uploadFile("Thing.pdf", "/var/www/Thing.pdf");
   })
   .then(file_upload_response_2 => {
