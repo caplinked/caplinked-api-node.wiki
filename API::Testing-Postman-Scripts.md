@@ -1,4 +1,4 @@
-## # Postman Testing scripts for Signed Requests
+## Postman Testing scripts for Signed Requests
 
 ### Import Swagger (2.0) API Docs into Postman
 ```
