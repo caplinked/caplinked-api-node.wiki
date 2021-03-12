@@ -2,19 +2,18 @@
 
 ### Import Swagger (2.0) API Docs into Postman
 ```
-To import your data into Postman, click Import in the upper-left corner.
+Instructions to import data into Postman
 https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#importing-api-specifications
 
-Next Import from link and add the following url:
-https://sandbox.caplinked.com/api/v1/swagger_doc
-```
-### Set Variables to the Collection
-```
+Swagger Doc Url
+https://sandbox.caplinked.com/api/v1/swagger_doc.json
+
+Guide to setting variables in Postman
 https://learning.postman.com/docs/sending-requests/variables/
 ```
 
 ### Add present headers to collection or each request
-```
+```ruby
 x-api-key => {{api_key}}
 x-api-user-token => {{api_user_token}}
 x-api-signature => Method=HMAC-SHA256 Signature={{api_signature}}
@@ -23,7 +22,8 @@ x-api-ver => {{api_version}}
 ```
 
 ### Add the script to 'Pre-request Script' to collection or each request
-```
+#### Note: Update the api_key, api_user_token, and api_secret_key values
+```javascript
 var api_expiration = Math.floor(Date.now() / 1000) + 20000;
 
 var api_key = '9853eb1c5bcce224fbd24xxxxxxxdf69315';
