@@ -12,7 +12,7 @@ Guide to setting variables in Postman
 https://learning.postman.com/docs/sending-requests/variables/
 ```
 
-### Add present headers to collection or each request
+### Add present Headers to collection
 ```ruby
 x-api-key => {{api_key}}
 x-api-user-token => {{api_user_token}}
@@ -21,7 +21,7 @@ x-api-exp-date => {{api_expiration}}
 x-api-ver => {{api_version}}
 ```
 
-### Add the script to 'Pre-request Script' to collection or each request
+### Add the script to 'Pre-request Script' to collection
 #### Note: Update the api_key, api_user_token, and api_secret_key values
 ```javascript
 var api_expiration = Math.floor(Date.now() / 1000) + 20000;
